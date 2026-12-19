@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Cuối Học Kì I – Tiếng Anh 7 (2026–2027)</title>
+  <style>
+    :root {
+      --bg: #f4f8ff;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbeafe;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 280px);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+      color: #fff;
+      padding: 22px 16px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.4vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 0.92rem;
+      opacity: 0.92;
+    }
+    .score-pill {
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 64px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      scrollbar-width: thin;
+    }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+    .card h3 {
+      margin: 18px 0 8px;
+      font-size: 1.08rem;
+      color: #0369a1;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .comm-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    button.btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button.btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warn { background: var(--warn); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .flashcard-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .flashcard {
+      width: 100%;
+      max-width: 560px;
+      min-height: 220px;
+      background: linear-gradient(145deg, #eff6ff, #ffffff);
+      border: 2px solid #93c5fd;
+      border-radius: 22px;
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+    }
+    .fc-word { font-size: 2rem; font-weight: 800; color: #1e3a8a; }
+    .fc-ipa { font-size: 1.05rem; color: var(--muted); margin-top: 4px; }
+    .fc-vi { font-size: 1.25rem; font-weight: 700; color: var(--success); margin-top: 12px; }
+    .fc-ex { font-size: 1rem; color: #334155; margin-top: 10px; font-style: italic; }
+    .q-item {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .q-item.correct { border-color: var(--success); background: var(--success-bg); }
+    .q-item.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .ph-u {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+      text-decoration-color: #2563eb;
+      font-weight: 800;
+    }
+    .q-title { font-weight: 700; margin-bottom: 10px; font-size: 1.02rem; }
+    .opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .opt-btn.selected {
+      background: #dbeafe;
+      border-color: var(--primary);
+      color: #1e3a8a;
+    }
+    input.text-ans {
+      width: 100%;
+      max-width: 540px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-size: 1rem;
+    }
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0 10px;
+    }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .chip.used { opacity: 0.4; text-decoration: line-through; }
+    .feedback {
+      margin-top: 9px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.85);
+      border-left: 4px solid var(--primary);
+      font-size: 0.94rem;
+    }
+    .passage {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #dbeafe;
+      color: #1d4ed8;
+      margin-left: 6px;
+    }
+    .hidden { display: none !important; }
+    select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #94a3b8;
+      font-weight: 600;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>ĐỀ CƯƠNG ÔN TẬP CUỐI HỌC KÌ I – TIẾNG ANH 7</h1>
+        <p>Năm học 2026–2027 • Học &amp; luyện tập tương tác (Offline)</p>
+      </div>
+      <div class="score-pill" id="globalScore">Điểm tổng: -- / 10</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" id="tabNav" aria-label="Các phần ôn tập">
+      <button class="tab-btn active" data-tab="theory">Lí thuyết &amp; Flashcard</button>
+      <button class="tab-btn" data-tab="phonetics">I. Phonetics</button>
+      <button class="tab-btn" data-tab="vocab">II. Vocabulary &amp; Grammar</button>
+      <button class="tab-btn" data-tab="reading">III. Reading</button>
+      <button class="tab-btn" data-tab="writing">IV. Writing</button>
+    </nav>
+
+    <!-- TAB: THEORY & FLASHCARDS -->
+    <section id="tab-theory" class="tab-panel">
+      <div class="card">
+        <h2>PHẦN I. LÍ THUYẾT (NĂM HỌC 2026–2027)</h2>
+        <p><strong>A. VOCABULARY:</strong> UNIT 1, 2, 3, 4, 5, 6.</p>
+        <p><strong>B. GRAMMAR:</strong> 1. Động từ chỉ sự yêu thích + V-ing; 2. Thì hiện tại đơn; 3. Câu đơn; 4. Thì quá khứ đơn; 5. So sánh với like, different from, (not) as ... as; 6. some, a lot of/lots of; 7. How many / How much; 8. Giới từ chỉ thời gian: at, in, on; 9. Giới từ chỉ nơi chốn: at, in, on.</p>
+        <h3>C. COMMUNICATION (Mẫu câu giao tiếp)</h3>
+        <div class="grid-2" id="commList"></div>
+      </div>
+
+      <div class="card">
+        <h2>Flashcard Từ vựng &amp; Mẫu câu giao tiếp <span class="badge" id="fcCounter">1 / 12</span></h2>
+        <div class="toolbar">
+          <button class="btn btn-primary" id="fcSpeakBtn">🔊 Nghe phát âm</button>
+          <select id="fcVoiceLang">
+            <option value="en-US">Giọng Mỹ (en-US)</option>
+            <option value="en-GB">Giọng Anh (en-GB)</option>
+          </select>
+          <select id="fcSpeed">
+            <option value="0.72">Tốc độ chậm</option>
+            <option value="1.0" selected>Tốc độ vừa</option>
+          </select>
+          <button class="btn btn-outline" id="fcToggleVi">Ẩn/Hiện nghĩa Việt</button>
+        </div>
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardBox">
+            <div class="fc-word" id="fcWord"></div>
+            <div class="fc-ipa" id="fcIpa"></div>
+            <div class="fc-vi" id="fcVi"></div>
+            <div class="fc-ex" id="fcEx"></div>
+          </div>
+          <div class="toolbar">
+            <button class="btn btn-outline" id="fcPrev">← Thẻ trước</button>
+            <button class="btn btn-primary" id="fcNext">Thẻ tiếp →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PHONETICS -->
+    <section id="tab-phonetics" class="tab-panel hidden">
+      <div class="card">
+        <h2>A. PHONETICS (Ngữ âm)</h2>
+        <div class="toolbar">
+          <button class="btn btn-success" onclick="gradeSection('phonetics')">Chấm điểm phần I</button>
+          <button class="btn btn-warn" onclick="retryWrong('phonetics')">Làm lại câu sai</button>
+          <button class="btn btn-outline" onclick="retakeShuffle('phonetics')">Nộp &amp; Trộn lại đề</button>
+          <span class="badge" id="score-phonetics">Chưa chấm</span>
+        </div>
+        <div id="mount-phonetics"></div>
+      </div>
+    </section>
+
+    <!-- TAB: VOCAB & GRAMMAR -->
+    <section id="tab-vocab" class="tab-panel hidden">
+      <div class="card">
+        <h2>B. VOCABULARY AND GRAMMAR (Từ vựng và ngữ pháp)</h2>
+        <div class="toolbar">
+          <button class="btn btn-success" onclick="gradeSection('vocab')">Chấm điểm phần II</button>
+          <button class="btn btn-warn" onclick="retryWrong('vocab')">Làm lại câu sai</button>
+          <button class="btn btn-outline" onclick="retakeShuffle('vocab')">Nộp &amp; Trộn lại đề</button>
+          <span class="badge" id="score-vocab">Chưa chấm</span>
+        </div>
+        <div id="mount-vocab"></div>
+      </div>
+    </section>
+
+    <!-- TAB: READING -->
+    <section id="tab-reading" class="tab-panel hidden">
+      <div class="card">
+        <h2>C. READING (Đọc hiểu)</h2>
+        <div class="toolbar">
+          <button class="btn btn-success" onclick="gradeSection('reading')">Chấm điểm phần III</button>
+          <button class="btn btn-warn" onclick="retryWrong('reading')">Làm lại câu sai</button>
+          <button class="btn btn-outline" onclick="retakeShuffle('reading')">Nộp &amp; Trộn lại đề</button>
+          <span class="badge" id="score-reading">Chưa chấm</span>
+        </div>
+        <div id="mount-reading"></div>
+      </div>
+    </section>
+
+    <!-- TAB: WRITING -->
+    <section id="tab-writing" class="tab-panel hidden">
+      <div class="card">
+        <h2>D. WRITING (Viết)</h2>
+        <div class="toolbar">
+          <button class="btn btn-success" onclick="gradeSection('writing')">Chấm điểm phần IV</button>
+          <button class="btn btn-warn" onclick="retryWrong('writing')">Làm lại câu sai</button>
+          <button class="btn btn-outline" onclick="retakeShuffle('writing')">Nộp &amp; Trộn lại đề</button>
+          <span class="badge" id="score-writing">Chưa chấm</span>
+        </div>
+        <div id="mount-writing"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const COMM_DATA = [
+      { t: "1. Talking about likes and dislikes", ex: "Mi: Do you like reading books? / Ann: Yes, very much, especially books about science." },
+      { t: "2. Giving tips for health problems", ex: "A: My eyes are tired. / B: You can use eyedrops. And you shouldn't read in dim light." },
+      { t: "3. Giving compliments", ex: "Mark: We planted some trees in the schoolyard and picked up a lot of rubbish. / Lan: Sounds like great work!" },
+      { t: "4. Expressing preferences", ex: "Nick: Which do you prefer, pop or folk music? / Nam: I prefer folk music. It has a better beat." },
+      { t: "5. Asking and answering about prices", ex: "Mark: How much is a bottle of mineral water? / Mi: It's 5,000 dong." },
+      { t: "6. Asking for details", ex: "Mi: Would you like to go with us to Binh Minh Lower Secondary School? / Phong: Sounds great! Can you tell me more?" }
+    ];
+
+    const FLASHCARDS = [
+      { word: "collecting dolls", ipa: "/kəˈlektɪŋ dɒlz/", vi: "sưu tầm búp bê", ex: "My sister loves collecting dolls." },
+      { word: "gardening", ipa: "/ˈɡɑːdnɪŋ/", vi: "làm vườn", ex: "My dad enjoys gardening in his free time." },
+      { word: "sunburn", ipa: "/ˈsʌnbɜːn/", vi: "cháy nắng", ex: "If you have sunburn, you should wear a hat." },
+      { word: "volunteer", ipa: "/ˌvɒlənˈtɪə/", vi: "tình nguyện viên", ex: "Volunteers pick up litter on the beach." },
+      { word: "water puppetry", ipa: "/ˈwɔːtə ˈpʌpətri/", vi: "múa rối nước", ex: "Water puppetry is a traditional art form of Viet Nam." },
+      { word: "different from", ipa: "/ˈdɪfrənt frəm/", vi: "khác với", ex: "This painting is different from that one." },
+      { word: "as ... as", ipa: "/əz ... əz/", vi: "bằng / như ... như", ex: "The film is as interesting as the book." },
+      { word: "prefer ... to ...", ipa: "/prɪˈfɜː/", vi: "thích ... hơn ...", ex: "I prefer listening to music to watching TV." },
+      { word: "How much is a bottle of mineral water?", ipa: "", vi: "Một chai nước khoáng giá bao nhiêu?", ex: "It's 5,000 dong." },
+      { word: "You can use eyedrops.", ipa: "", vi: "Bạn có thể dùng thuốc nhỏ mắt.", ex: "And you shouldn't read in dim light." },
+      { word: "Sounds like great work!", ipa: "", vi: "Nghe có vẻ là việc làm tuyệt vời đấy!", ex: "Giving compliments (Khen ngợi)." },
+      { word: "Can you tell me more?", ipa: "", vi: "Bạn có thể kể thêm cho tôi nghe không?", ex: "Asking for details (Hỏi thêm thông tin)." }
+    ];
+
+    const DATA = {
+      phonetics: [
+        { group: "Exercise 1. Pronunciation (1–20)", items: [
+          { id:"p1_1", q:"1. A. collect | B. tomorrow | C. sugar | D. hobby", opts:["A. collect","B. tomorrow","C. sugar","D. hobby"], ans:"C", tip:"'sugar' phát âm /ʃ/, các từ còn lại có âm /ə/ hoặc /ɒ/ ở vị trí nhấn." },
+          { id:"p1_2", q:"2. A. bird | B. hurt | C. work | D. horse", opts:["A. bird","B. hurt","C. work","D. horse"], ans:"D", tip:"'horse' có /ɔː/, các từ còn lại có /ɜː/." },
+          { id:"p1_3", q:"3. A. helped | B. watched | C. cleaned | D. cooked", opts:["A. helped","B. watched","C. cleaned","D. cooked"], ans:"C", tip:"Đuôi -ed sau âm hữu thanh /n/ đọc là /d/ (cleaned); còn lại đọc /t/." },
+          { id:"p1_4", q:"4. A. wanted | B. needed | C. decided | D. played", opts:["A. wanted","B. needed","C. decided","D. played"], ans:"D", tip:"'played' đọc /d/; các từ kết thúc bằng t/d đọc /ɪd/." },
+          { id:"p1_5", q:"5. A. visited | B. donated | C. planted | D. joined", opts:["A. visited","B. donated","C. planted","D. joined"], ans:"D", tip:"'joined' đọc /d/; còn lại đọc /ɪd/." },
+          { id:"p1_6", q:"6. A. fast | B. of | C. food | D. fruit", opts:["A. fast","B. of","C. food","D. fruit"], ans:"B", tip:"'of' đọc /v/, các từ còn lại đọc /f/." },
+          { id:"p1_7", q:"7. A. vegetable | B. visit | C. volunteer | D. fruit", opts:["A. vegetable","B. visit","C. volunteer","D. fruit"], ans:"D", tip:"'fruit' có âm /f/, các từ còn lại có /v/." },
+          { id:"p1_8", q:"8. A. usually | B. pleasure | C. television | D. sugar", opts:["A. usually","B. pleasure","C. television","D. sugar"], ans:"D", tip:"'sugar' đọc /ʃ/, còn lại đọc /ʒ/." },
+          { id:"p1_9", q:"9. A. shop | B. machine | C. television | D. sure", opts:["A. shop","B. machine","C. television","D. sure"], ans:"C", tip:"'television' có /ʒ/, còn lại có /ʃ/." },
+          { id:"p1_10", q:"10. A. pot | B. box | C. lot | D. for", opts:["A. pot","B. box","C. lot","D. for"], ans:"D", tip:"'for' có /ɔː/, còn lại có /ɒ/." },
+          { id:"p1_11", q:"11. A. tall | B. water | C. walk | D. hat", opts:["A. tall","B. water","C. walk","D. hat"], ans:"D", tip:"'hat' có /æ/, còn lại có /ɔː/." },
+          { id:"p1_12", q:"12. A. cheese | B. chair | C. chef | D. lunch", opts:["A. cheese","B. chair","C. chef","D. lunch"], ans:"C", tip:"'chef' đọc /ʃ/, còn lại đọc /tʃ/." },
+          { id:"p1_13", q:"13. A. jam | B. garden | C. gym | D. generous", opts:["A. jam","B. garden","C. gym","D. generous"], ans:"B", tip:"'garden' đọc /ɡ/, còn lại đọc /dʒ/." },
+          { id:"p1_14", q:"14. A. song | B. dog | C. shop | D. cold", opts:["A. song","B. dog","C. shop","D. cold"], ans:"D", tip:"'cold' có /əʊ/, còn lại có /ɒ/." },
+          { id:"p1_15", q:"15. A. beach | B. healthy | C. bread | D. head", opts:["A. beach","B. healthy","C. bread","D. head"], ans:"A", tip:"'beach' có /iː/, còn lại có /e/." },
+          { id:"p1_16", q:"16. A. cake | B. table | C. pan | D. taste", opts:["A. cake","B. table","C. pan","D. taste"], ans:"C", tip:"'pan' có /æ/, còn lại có /eɪ/." },
+          { id:"p1_17", q:"17. A. think | B. they | C. three | D. health", opts:["A. think","B. they","C. three","D. health"], ans:"B", tip:"'they' có /ð/, còn lại có /θ/." },
+          { id:"p1_18", q:"18. A. sun | B. fun | C. butter | D. put", opts:["A. sun","B. fun","C. butter","D. put"], ans:"D", tip:"'put' có /ʊ/, còn lại có /ʌ/." },
+          { id:"p1_19", q:"19. A. country | B. enough | C. touch | D. house", opts:["A. country","B. enough","C. touch","D. house"], ans:"D", tip:"'house' có /aʊ/, còn lại có /ʌ/." },
+          { id:"p1_20", q:"20. A. dance | B. peace | C. music | D. ice", opts:["A. dance","B. peace","C. music","D. ice"], ans:"C", tip:"'music' có âm /z/, các từ còn lại có /s/." }
+        ]},
+        { group: "Exercise 2. Stress (1–20)", items: [
+          { id:"p2_1", q:"1. A. hobby | B. garden | C. collect | D. music", opts:["A. hobby","B. garden","C. collect","D. music"], ans:"C", tip:"'collect' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_2", q:"2. A. arrange | B. unusual | C. careful | D. monopoly", opts:["A. arrange","B. unusual","C. careful","D. monopoly"], ans:"C", tip:"'careful' nhấn âm 1; còn lại nhấn âm 2." },
+          { id:"p2_3", q:"3. A. healthy | B. habit | C. acne | D. advice", opts:["A. healthy","B. habit","C. acne","D. advice"], ans:"D", tip:"'advice' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_4", q:"4. A. exercise | B. vegetable | C. energy | D. relaxing", opts:["A. exercise","B. vegetable","C. energy","D. relaxing"], ans:"D", tip:"'relaxing' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_5", q:"5. A. donate | B. community | C. collection | D. homeless", opts:["A. donate","B. community","C. collection","D. homeless"], ans:"D", tip:"'homeless' nhấn âm 1; còn lại nhấn âm 2." },
+          { id:"p2_6", q:"6. A. concert | B. painting | C. musical | D. performance", opts:["A. concert","B. painting","C. musical","D. performance"], ans:"D", tip:"'performance' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_7", q:"7. A. actor | B. artist | C. perform | D. puppet", opts:["A. actor","B. artist","C. perform","D. puppet"], ans:"C", tip:"'perform' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_8", q:"8. A. delicious | B. omelette | C. pancake | D. sandwich", opts:["A. delicious","B. omelette","C. pancake","D. sandwich"], ans:"A", tip:"'delicious' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_9", q:"9. A. butter | B. pepper | C. noodle | D. canteen", opts:["A. butter","B. pepper","C. noodle","D. canteen"], ans:"D", tip:"'canteen' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_10", q:"10. A. library | B. gallery | C. computer | D. classroom", opts:["A. library","B. gallery","C. computer","D. classroom"], ans:"C", tip:"'computer' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_11", q:"11. A. project | B. subject | C. midterm | D. between", opts:["A. project","B. subject","C. midterm","D. between"], ans:"D", tip:"'between' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_12", q:"12. A. outdoor | B. garden | C. event | D. carving", opts:["A. outdoor","B. garden","C. event","D. carving"], ans:"C", tip:"'event' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_13", q:"13. A. environment | B. activity | C. community | D. volunteer", opts:["A. environment","B. activity","C. community","D. volunteer"], ans:"D", tip:"'volunteer' nhấn âm 3; còn lại nhấn âm 2." },
+          { id:"p2_14", q:"14. A. habit | B. sunburn | C. allergy | D. advice", opts:["A. habit","B. sunburn","C. allergy","D. advice"], ans:"D", tip:"'advice' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_15", q:"15. A. photograph | B. beautiful | C. creative | D. difficult", opts:["A. photograph","B. beautiful","C. creative","D. difficult"], ans:"C", tip:"'creative' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_16", q:"16. A. lemonade | B. carrot | C. salad | D. biscuit", opts:["A. lemonade","B. carrot","C. salad","D. biscuit"], ans:"A", tip:"'lemonade' nhấn âm 3; còn lại nhấn âm 1." },
+          { id:"p2_17", q:"17. A. gifted | B. modern | C. visit | D. facility", opts:["A. gifted","B. modern","C. visit","D. facility"], ans:"D", tip:"'facility' nhấn âm 2; còn lại nhấn âm 1." },
+          { id:"p2_18", q:"18. A. exhibition | B. repeat | C. subject | D. photography", opts:["A. exhibition","B. repeat","C. subject","D. photography"], ans:"C", tip:"'subject' (danh từ) nhấn âm 1; còn lại nhấn âm 2/3." },
+          { id:"p2_19", q:"19. A. collect | B. competition | C. Education | D. picture", opts:["A. collect","B. competition","C. Education","D. picture"], ans:"D", tip:"'picture' nhấn âm 1; còn lại nhấn âm 2/3." },
+          { id:"p2_20", q:"20. A. teacher | B. student | C. begin | D. event", opts:["A. teacher","B. student","C. begin","D. event"], ans:"B", tip:"'student' nhấn âm 1; các từ còn lại trong nhóm nhấn âm 2 (theo đề gốc)." }
+        ]}
+      ],
+      vocab: [
+        { group: "Exercise 3. Choose the best answer (1–40)", items: [
+          { id:"v3_1", q:"1. My sister loves ____ dolls. She has more than 50 dolls.", opts:["A. collecting","B. collects","C. collect","D. collected"], ans:"A", tip:"love + V-ing." },
+          { id:"v3_2", q:"2. I find building dollhouses ____ because I can use my creativity.", opts:["A. boring","B. interesting","C. bored","D. interested"], ans:"B", tip:"Nhận xét hoạt động dùng tính từ đuôi -ing (interesting)." },
+          { id:"v3_3", q:"3. My dad enjoys ____ in his free time. He grows a lot of vegetables.", opts:["A. gardening","B. horse riding","C. skating","D. painting"], ans:"A", tip:"enjoy + V-ing; trồng rau liên quan làm vườn." },
+          { id:"v3_4", q:"4. Mai's hobby is ____ photos of nature.", opts:["A. taking","B. making","C. doing","D. having"], ans:"A", tip:"take photos = chụp ảnh." },
+          { id:"v3_5", q:"5. You should eat less ____ food to stay healthy.", opts:["A. fresh","B. junk","C. healthy","D. green"], ans:"B", tip:"junk food = đồ ăn vặt không lành mạnh." },
+          { id:"v3_6", q:"6. If you have sunburn, you ____ wear a hat when you go out.", opts:["A. should","B. shouldn't","C. don't","D. can't"], ans:"A", tip:"Lời khuyên nên đội mũ khi bị cháy nắng." },
+          { id:"v3_7", q:"7. Washing your face often helps you ____ acne.", opts:["A. get","B. avoid","C. have","D. make"], ans:"B", tip:"avoid acne = tránh mụn." },
+          { id:"v3_8", q:"8. I have a ____ so I can't speak loudly.", opts:["A. sore throat","B. toothache","C. stomachache","D. sunburn"], ans:"A", tip:"sore throat = đau họng." },
+          { id:"v3_9", q:"9. We ____ trees in the park last Sunday.", opts:["A. plant","B. planted","C. plants","D. planting"], ans:"B", tip:"last Sunday -> quá khứ đơn (planted)." },
+          { id:"v3_10", q:"10. They ____ old clothes to homeless people last month.", opts:["A. donate","B. donated","C. donating","D. donates"], ans:"B", tip:"last month -> quá khứ đơn (donated)." },
+          { id:"v3_11", q:"11. Volunteers ____ litter on the beach every weekend.", opts:["A. pick up","B. put on","C. take off","D. turn on"], ans:"A", tip:"pick up litter = nhặt rác." },
+          { id:"v3_12", q:"12. Did you ____ the Green Summer project last year?", opts:["A. join","B. joined","C. joins","D. joining"], ans:"A", tip:"Sau trợ động từ Did dùng động từ nguyên mẫu." },
+          { id:"v3_13", q:"13. My brother ____ a volunteer at the local hospital two years ago.", opts:["A. is","B. was","C. were","D. be"], ans:"B", tip:"Chủ ngữ số ít + two years ago -> was." },
+          { id:"v3_14", q:"14. Water puppetry is a traditional ____ of Viet Nam.", opts:["A. art form","B. food","C. sport","D. festival"], ans:"A", tip:"Múa rối nước là loại hình nghệ thuật truyền thống." },
+          { id:"v3_15", q:"15. My taste in music is the same ____ my sister's.", opts:["A. like","B. as","C. from","D. with"], ans:"B", tip:"the same as = giống như." },
+          { id:"v3_16", q:"16. This painting is different ____ that one.", opts:["A. as","B. like","C. from","D. with"], ans:"C", tip:"different from = khác với." },
+          { id:"v3_17", q:"17. Pop music is not ____ exciting as rock music to me.", opts:["A. more","B. as","C. like","D. than"], ans:"B", tip:"not as + adj + as." },
+          { id:"v3_18", q:"18. She plays the piano ____ a professional pianist.", opts:["A. as","B. like","C. same","D. from"], ans:"B", tip:"like + danh từ = như (một nghệ sĩ dương cầm)." },
+          { id:"v3_19", q:"19. I prefer listening to music ____ watching TV.", opts:["A. than","B. to","C. from","D. as"], ans:"B", tip:"prefer V-ing to V-ing." },
+          { id:"v3_20", q:"20. How ____ eggs do you need for the omelette?", opts:["A. much","B. many","C. any","D. some"], ans:"B", tip:"eggs đếm được số nhiều -> How many." },
+          { id:"v3_21", q:"21. How ____ milk do we need? - Two cartons.", opts:["A. much","B. many","C. lot","D. few"], ans:"A", tip:"milk không đếm được -> How much." },
+          { id:"v3_22", q:"22. There are ____ apples in the fridge.", opts:["A. much","B. lots of","C. a","D. any"], ans:"B", tip:"Câu khẳng định số nhiều -> lots of." },
+          { id:"v3_23", q:"23. Would you like ____ lemonade? - Yes, please.", opts:["A. some","B. any","C. many","D. a"], ans:"A", tip:"Lời mời dùng some." },
+          { id:"v3_24", q:"24. Pho is a popular Vietnamese ____.", opts:["A. dish","B. drink","C. fruit","D. vegetable"], ans:"A", tip:"Phở là món ăn (dish)." },
+          { id:"v3_25", q:"25. How much ____ a kilo of beef? - It's 250,000 dong.", opts:["A. is","B. are","C. do","D. does"], ans:"A", tip:"a kilo of beef số ít -> is." },
+          { id:"v3_26", q:"26. We need some ____ to make spring rolls.", opts:["A. pork","B. milk","C. water","D. tea"], ans:"A", tip:"pork = thịt lợn." },
+          { id:"v3_27", q:"27. My school's sports day is ____ October.", opts:["A. in","B. on","C. at","D. from"], ans:"A", tip:"Tháng dùng giới từ in." },
+          { id:"v3_28", q:"28. The meeting starts ____ 8 a.m. ____ Monday.", opts:["A. at / on","B. on/at","C. in / on","D. at/in"], ans:"A", tip:"Giờ dùng at; thứ dùng on." },
+          { id:"v3_29", q:"29. We have English lessons in the computer room ____ the second floor.", opts:["A. at","B. on","C. in","D. under"], ans:"B", tip:"Tầng dùng on." },
+          { id:"v3_30", q:"30. My school has many modern ____ such as a gym and a library.", opts:["A. facilities","B. subjects","C. teachers","D. uniforms"], ans:"A", tip:"facilities = cơ sở vật chất." },
+          { id:"v3_31", q:"31. Students take part in many ____ activities after school.", opts:["A. outdoor","B. outside","C. out","D. outer"], ans:"A", tip:"outdoor activities = hoạt động ngoài trời." },
+          { id:"v3_32", q:"32. Our school ____ 50 years old this year.", opts:["A. is","B. are","C. was","D. were"], ans:"A", tip:"this year + số ít -> is." },
+          { id:"v3_33", q:"33. My mum is ____ at cooking. She makes delicious food.", opts:["A. bad","B. good","C. fond","D. interested"], ans:"B", tip:"good at + V-ing = giỏi làm gì." },
+          { id:"v3_34", q:"34. I don't like horse riding ____ it is dangerous.", opts:["A. so","B. but","C. because","D. and"], ans:"C", tip:"because chỉ nguyên nhân." },
+          { id:"v3_35", q:"35. To keep fit, you should ____ more exercise.", opts:["A. do","B. make","C. play","D. go"], ans:"A", tip:"do exercise = tập thể dục." },
+          { id:"v3_36", q:"36. Eating too many sweets can ____ your teeth.", opts:["A. damage","B. help","C. clean","D. improve"], ans:"A", tip:"damage teeth = làm hại răng." },
+          { id:"v3_37", q:"37. Last summer, we ____ to a village and taught children to read.", opts:["A. go","B. went","C. goes","D. going"], ans:"B", tip:"Last summer -> went." },
+          { id:"v3_38", q:"38. The children were happy because they ____ new books.", opts:["A. get","B. got","C. gets","D. getting"], ans:"B", tip:"Mệnh đề trước quá khứ (were) -> got." },
+          { id:"v3_39", q:"39. What ____ you do last weekend?", opts:["A. do","B. did","C. does","D. are"], ans:"B", tip:"last weekend -> did." },
+          { id:"v3_40", q:"40. She ____ go to the concert yesterday because she was ill.", opts:["A. doesn't","B. didn't","C. isn't","D. wasn't"], ans:"B", tip:"yesterday + động từ thường -> didn't." }
+        ]},
+        { group: "Exercise 4. Verb forms (1–24)", type: "text", items: [
+          { id:"v4_1", q:"1. My brother likes (build) ____ dollhouses.", ans:["building"], tip:"like + V-ing." },
+          { id:"v4_2", q:"2. She (not enjoy) ____ horse riding. She thinks it's dangerous.", ans:["doesn't enjoy","does not enjoy"], tip:"Hiện tại đơn phủ định chủ ngữ số ít." },
+          { id:"v4_3", q:"3. How often (you / go) ____ swimming?", ans:["do you go"], tip:"Câu hỏi tần suất hiện tại đơn." },
+          { id:"v4_4", q:"4. My dad (do) ____ exercise every morning.", ans:["does"], tip:"every morning + số ít -> does." },
+          { id:"v4_5", q:"5. Last summer, we (visit) ____ an orphanage in Ha Noi.", ans:["visited"], tip:"Last summer -> quá khứ đơn." },
+          { id:"v4_6", q:"6. They (not plant) ____ trees last week. They (clean) ____ the beach.", ans:["didn't plant, cleaned","did not plant, cleaned"], tip:"Quá khứ đơn phủ định & khẳng định." },
+          { id:"v4_7", q:"7. (you/join) ____ the volunteer club last year?", ans:["did you join"], tip:"last year -> Did + S + V." },
+          { id:"v4_8", q:"8. Mai (write) ____ a song for her school last month.", ans:["wrote"], tip:"last month -> wrote." },
+          { id:"v4_9", q:"9. I hate (get) ____ up early on Sundays.", ans:["getting"], tip:"hate + V-ing." },
+          { id:"v4_10", q:"10. We (be) ____ at the art exhibition yesterday.", ans:["were"], tip:"yesterday + we -> were." },
+          { id:"v4_11", q:"11. My grandmother (make) ____ spring rolls for us last Tet.", ans:["made"], tip:"last Tet -> made." },
+          { id:"v4_12", q:"12. What (your mum / usually / cook) ____ for dinner?", ans:["does your mum usually cook"], tip:"usually -> hiện tại đơn." },
+          { id:"v4_13", q:"13. The students (give) ____ books to children in the village two weeks ago.", ans:["gave"], tip:"two weeks ago -> gave." },
+          { id:"v4_14", q:"14. You should (eat) ____ more vegetables.", ans:["eat"], tip:"should + V nguyên mẫu." },
+          { id:"v4_15", q:"15. Mark (not like) ____ pop music very much.", ans:["doesn't like","does not like"], tip:"Hiện tại đơn phủ định." },
+          { id:"v4_16", q:"16. When (you / start) ____ collecting stamps?", ans:["did you start"], tip:"Câu hỏi quá khứ đơn." },
+          { id:"v4_17", q:"17. Mozart (compose) ____ his first music when he was five.", ans:["composed"], tip:"Quá khứ đơn." },
+          { id:"v4_18", q:"18. My friends love (play) ____ badminton after school.", ans:["playing","to play"], tip:"love + V-ing." },
+          { id:"v4_19", q:"19. Our school (have) ____ our sports day in November.", ans:["has"], tip:"Hiện tại đơn số ít." },
+          { id:"v4_20", q:"20. Lan (buy) ____ some butter at the supermarket yesterday.", ans:["bought"], tip:"yesterday -> bought." },
+          { id:"v4_21", q:"21. She (be) ____ ill last week, so she (not go) ____ to school.", ans:["was, didn't go","was, did not go"], tip:"last week -> was / didn't go." },
+          { id:"v4_22", q:"22. We usually (have) ____ a new library this year.", ans:["have"], tip:"Hiện tại đơn." },
+          { id:"v4_23", q:"23. My mum enjoys (cook) ____ for the whole family.", ans:["cooking"], tip:"enjoy + V-ing." },
+          { id:"v4_24", q:"24. They (build) ____ the school in 1995.", ans:["built"], tip:"in 1995 -> built." }
+        ]},
+        { group: "Exercise 5. Comparisons (1–8)", type: "text", items: [
+          { id:"v5_1", q:"1. My new school is very ____ my old school. They're not the same.", ans:["different from"], tip:"different from = khác với." },
+          { id:"v5_2", q:"2. This song is ____ beautiful ____ that one. I love them both.", ans:["as, as"], tip:"as ... as = ngang bằng." },
+          { id:"v5_3", q:"3. She sings ____ a famous singer.", ans:["like"], tip:"like + danh từ." },
+          { id:"v5_4", q:"4. My hobby is the same ____ yours.", ans:["as"], tip:"the same as." },
+          { id:"v5_5", q:"5. The film was ____ interesting ____ the book. The book was better.", ans:["not as, as"], tip:"not as ... as." },
+          { id:"v5_6", q:"6. Water puppetry is ____ other kinds of puppetry.", ans:["different from"], tip:"different from." },
+          { id:"v5_7", q:"7. My brother's taste in music is ____ mine. We both love pop music.", ans:["like","the same as"], tip:"Giống nhau." },
+          { id:"v5_8", q:"8. Art is ____ difficult ____ maths for me. Maths is harder.", ans:["not as, as"], tip:"not as ... as." }
+        ]},
+        { group: "Exercise 6. Quantifiers (1–8)", type: "text", items: [
+          { id:"v6_1", q:"1. ____ bananas do you want? - Six, please.", ans:["how many"], tip:"Danh từ đếm được số nhiều." },
+          { id:"v6_2", q:"2. ____ sugar do we need for the cake?", ans:["how much"], tip:"Danh từ không đếm được." },
+          { id:"v6_3", q:"3. There isn't ____ milk left in the fridge.", ans:["any"], tip:"Câu phủ định dùng any." },
+          { id:"v6_4", q:"4. I'd like ____ orange juice, please.", ans:["some"], tip:"Lời đề nghị/yêu cầu dùng some." },
+          { id:"v6_5", q:"5. My mum bought ____ vegetables at the market.", ans:["some","a lot of","lots of"], tip:"Câu khẳng định." },
+          { id:"v6_6", q:"6. ____ is a bowl of pho? - It's 40,000 dong.", ans:["how much"], tip:"Hỏi giá dùng How much." },
+          { id:"v6_7", q:"7. Are there ____ eggs in the basket?", ans:["any"], tip:"Câu nghi vấn dùng any." },
+          { id:"v6_8", q:"8. ____ cartons of milk are there on the table?", ans:["how many"], tip:"cartons đếm được số nhiều." }
+        ]},
+        { group: "Exercise 7. Exchanges & Signs (1–8)", items: [
+          { id:"v7_1", q:"1. \"I love collecting stamps. What about you?\" - \"____\"", opts:["A. I like it too.","B. Yes, I do.","C. That's great.","D. Here you are."], ans:"A", tip:"Đồng tình sở thích." },
+          { id:"v7_2", q:"2. \"I have a sore throat.\" - \"____\"", opts:["A. You should drink warm water.","B. You should eat ice cream.","C. No, thanks.","D. Good idea."], ans:"A", tip:"Đau họng nên uống nước ấm." },
+          { id:"v7_3", q:"3. \"You look great in that dress!\" - \"____\"", opts:["A. Thank you. It's nice of you to say so.","B. Yes, I do.","C. No, I'm not.","D. You're welcome."], ans:"A", tip:"Đáp lại lời khen." },
+          { id:"v7_4", q:"4. \"Which do you prefer, pop or rock?\"", opts:["A. I prefer pop.","B. Yes, I prefer.","C. I don't know them.","D. No, I don't."], ans:"A", tip:"Trả lời câu hỏi lựa chọn." },
+          { id:"v7_5", q:"5. \"How much is a carton of milk?\"", opts:["A. It's 30,000 dong.","B. There are two.","C. It's delicious.","D. Some, please."], ans:"A", tip:"Trả lời giá cả." },
+          { id:"v7_6", q:"6. \"Can you tell me more about your school?\"", opts:["A. Sure. It has a big library and a modern gym.","B. No, I don't.","C. Yes, I am.","D. It was yesterday."], ans:"A", tip:"Cung cấp thông tin chi tiết." },
+          { id:"v7_7", q:"7. \"Well done! You did a great job.\" - \"____\"", opts:["A. Thanks.","B. Never mind.","C. Sorry.","D. OK. Let's go."], ans:"A", tip:"Cảm ơn khi được khen." },
+          { id:"v7_8", q:"8. What does the sign \"NO SMOKING\" mean?", opts:["A. You can smoke here.","B. You mustn't smoke here.","C. You should smoke here.","D. Smoking is good."], ans:"B", tip:"Cấm hút thuốc." }
+        ]},
+        { group: "Exercise 8. Exchanges & Signs (1–8)", items: [
+          { id:"v8_1", q:"1. \"What do you think of water puppetry?\" - \"____\"", opts:["A. I think it's very interesting.","B. Yes, I think so.","C. I go to the theatre.","D. It was in 2020."], ans:"A", tip:"Nêu ý kiến." },
+          { id:"v8_2", q:"2. \"Would you like some more soup?\" - \"____\"", opts:["A. No, thanks. I'm full.","B. Yes, I like.","C. No, I don't like.","D. Here you are."], ans:"A", tip:"Từ chối lời mời lịch sự." },
+          { id:"v8_3", q:"3. \"I often feel tired.\" - \"____\"", opts:["A. You should sleep more.","B. You should stay up late.","C. You shouldn't sleep.","D. That's interesting."], ans:"A", tip:"Lời khuyên sức khỏe." },
+          { id:"v8_4", q:"4. \"What did you do at the community centre?\"", opts:["A. We taught children to read.","B. We teach children.","C. We will teach children.","D. Yes, we did."], ans:"A", tip:"Quá khứ đơn." },
+          { id:"v8_5", q:"5. What does the sign \"KEEP OFF THE GRASS\" mean?", opts:["A. You can play on the grass.","B. You mustn't walk on the grass.","C. You should cut the grass.","D. You must water the grass."], ans:"B", tip:"Không đi lên cỏ." },
+          { id:"v8_6", q:"6. \"What's your hobby?\" - \"____\"", opts:["A. I like making models.","B. I'm twelve.","C. It's on Sunday.","D. I'm fine, thanks."], ans:"A", tip:"Nói về sở thích." },
+          { id:"v8_7", q:"7. \"Your painting is beautiful!\" - \"____\"", opts:["A. I'm glad you like it.","B. No, it isn't.","C. Don't mention it.","D. That's a good idea."], ans:"A", tip:"Đáp lời khen." },
+          { id:"v8_8", q:"8. \"When does the school year start?\" - \"____\"", opts:["A. In September.","B. On September.","C. At September.","D. From September 5 to September."], ans:"A", tip:"Tháng dùng In." }
+        ]}
+      ],
+      reading: [
+        { group: "Exercise 9 (Josh)", passage: "Josh is one of the gifted seventh graders at an international lower secondary school with over 800 students aged from 11 to 15. It also has modern facilities and well-qualified teachers, which can provide Josh and his friends with the best learning conditions. Josh has a great passion for science. He likes doing interesting experiments in the science laboratory under the guidance of his teacher. He finds these experiments about electricity or light quite useful and practical. The computer room is also a place where he often goes after class to search for necessary information about safe, funny and simple experiments on the Internet. He also does many science projects with his partners there. With great efforts, he hopes he will become a scientist in the future.", items: [
+          { id:"r9_1", q:"1. What is the passage mainly about?", opts:["A. An international school with hundreds of students.","B. A gifted student's dream.","C. A good learning environment for a gifted student.","D. An international school."], ans:"C", tip:"Ý chính nói về môi trường học tập tốt cho học sinh năng khiếu." },
+          { id:"r9_2", q:"2. Who helps Josh to conduct the science experiments in the school lab?", opts:["A. Josh's teacher.","B. Josh's partner.","C. Josh's classmate.","D. Josh's father"], ans:"A", tip:"under the guidance of his teacher." },
+          { id:"r9_3", q:"3. What does Josh think about the science experiments?", opts:["A. They are safe and practical.","B. They are useful and practical.","C. They are funny and practical.","D. They are simple and practical."], ans:"B", tip:"quite useful and practical." },
+          { id:"r9_4", q:"4. In the sentence \"He also does many science projects with his partners there.\", the word \"there\" means", opts:["A. on the Internet","B. in the science laboratory","C. in the computer room","D. in the classroom."], ans:"C", tip:"there thay thế cho The computer room." },
+          { id:"r9_5", q:"5. How can he achieve his dream of becoming a scientist?", opts:["A. Try his best.","B. Read many physics books.","C. Do science projects.","D. Watch science programmes on TV."], ans:"A", tip:"With great efforts = cố gắng hết sức." }
+        ]},
+        { group: "Exercise 10 (Jenny and Sarah)", passage: "Jenny and Sarah are practising singing a Vietnamese folk song to take part in a singing contest only for foreign students who are studying in schools in Ho Chi Minh City. Their song is Hoa thom buom luon. It has a beautiful melody, but they find it challenging because the lyrics are difficult for them to pronounce. With the help of Miss Thanh, their Vietnamese tutor, their performance is improving significantly. Besides singing, they also have to practise a traditional dance in order to impress the judges and the audience. Although the dance is not as difficult as the song, they still rehearse very hard. With a lot of efforts, both girls hope they will have a great performance and win the contest.", items: [
+          { id:"r10_1", q:"1. Who can compete in the singing contest?", opts:["A. Vietnamese students.","B. International students.","C. Vietnamese tutors.","D. Everyone"], ans:"B", tip:"only for foreign students." },
+          { id:"r10_2", q:"2. What do Jenny and Sarah think about the song they chose?", opts:["A. The melody is challenging but the lyrics are easy.","B. The melody is hard but the lyrics are lovely.","C. The melody is beautiful but the lyrics are difficult.","D. The melody is challenging and the lyris are difficult."], ans:"C", tip:"beautiful melody, difficult lyrics." },
+          { id:"r10_3", q:"3. In \"their performance is improving significantly\", the word \"their\" refers to", opts:["A. foreign students'","B. Miss Thanh's","C. Jenny and Sarah's","D. Vietnamese students'"], ans:"C", tip:"their chỉ Jenny và Sarah." },
+          { id:"r10_4", q:"4. Why do they practise a traditional dance?", opts:["A. To show off their dancing talent.","B. To make an impression on the judges and the audience.","C. To make an impression on the judges.","D. To make their performance more beautifully."], ans:"B", tip:"in order to impress the judges and the audience." },
+          { id:"r10_5", q:"5. How is the traditional dance when compared to the song?", opts:["A. It's easier than the song.","B. It's as same as the song.","C. It is not as easy as the song.","D. It's more difficult than the song."], ans:"A", tip:"not as difficult as the song = dễ hơn." }
+        ]},
+        { group: "Exercise 11 (Book fair)", passage: "Last Sunday Nam and many of his friends (1) ____ a book fair in his neighbourhood. The book fair is an annual charitable activity with a view to collecting money and used books, and donating them (2) ____ poor students in his community. Like other friends, Nam donated some used books and bought some English short stories, comics and Vietnamese novels. He hoped he could make a small contribution to his community by doing so. There (3) ____ some interesting competitions in the book fair, such as answering quizzes about famous books, composing poems, solving secret coded messages, etc. The (4) ____ also received various gifts like handmade cards, cute teddy bears or school things. Unluckily, Nam didn't win any games, (5) ____ he still felt very happy.", items: [
+          { id:"r11_1", q:"1.", opts:["A. visited","B. visit","C. visits","D. visiting"], ans:"A", tip:"Last Sunday -> visited." },
+          { id:"r11_2", q:"2.", opts:["A. for","B. to","C. with","D. by"], ans:"B", tip:"donate sth to sb." },
+          { id:"r11_3", q:"3.", opts:["A. was","B. is","C. are","D. were"], ans:"D", tip:"some interesting competitions (số nhiều) + quá khứ -> were." },
+          { id:"r11_4", q:"4.", opts:["A. winners","B. losers","C. people","D. students"], ans:"A", tip:"winners nhận quà." },
+          { id:"r11_5", q:"5.", opts:["A. although","B. but","C. so","D. and"], ans:"B", tip:"but nối hai vế tương phản." }
+        ]},
+        { group: "Exercise 12 (Art gallery)", passage: "Nancy's uncle works at a big art gallery in France. His main duty is to look (1) ____ many valuable paintings of famous artists, so he needs to be patient and careful all the time. Every day he checks the maintenance of those (2) ____ of art and writes a report to the manager. (3) ____ he has a wide knowledge of both modern art and folk art, he can explain everything about the paintings in the gallery to Nancy. Each time Nancy visits the gallery, her uncle always (4) ____ her the new paintings that the owner of the gallery has bought. She admires her uncle greatly, and those visits help develop her passion for art day (5) ____ day.", items: [
+          { id:"r12_1", q:"1.", opts:["A. after","B. to","C. at","D. around"], ans:"A", tip:"look after = chăm sóc, trông nom." },
+          { id:"r12_2", q:"2.", opts:["A. paintings","B. works","C. form","D. school"], ans:"B", tip:"works of art = tác phẩm nghệ thuật." },
+          { id:"r12_3", q:"3.", opts:["A. So","B. Although","C. Because","D. And"], ans:"C", tip:"Because chỉ lý do." },
+          { id:"r12_4", q:"4.", opts:["A. show","B. showing","C. showed","D. shows"], ans:"D", tip:"always + hiện tại đơn số ít -> shows." },
+          { id:"r12_5", q:"5.", opts:["A. by","B. to","C. with","D. at"], ans:"A", tip:"day by day = từng ngày." }
+        ]},
+        { group: "Exercise 13 (The O2 & Tramlines)", passage: "There are many different ways for people to discover and listen to music. British teenagers can enjoy listening to music on the Internet, on TV or they can go outside and enjoy live performances. The O2 in London is the second largest live music arena in Europe. There you can see world-famous bands and singers. This massive stadium has space for 20,000 people. It also has 548 toilets! Tickets are not cheap. You can pay more than £50 to see a concert at The O2. What about free live music? There are music festivals across Britain every year that are completely free of charge. Last year more than 150,000 people went to the Tramlines free music festival in Sheffield in the north of England. The two-day festival is held every July. Last year there were nine hundred performances in total, including local bands as well as music from all over the world.", items: [
+          { id:"r13_1", q:"1. What is the passage mainly about?", opts:["A. The expensive tickets at The O2.","B. The parks where British people can watch music performances.","C. Two ways for British people to enjoy live music.","D. The cheap tickets at The O2."], ans:"C", tip:"Ý chính: hai cách thưởng thức nhạc sống ở Anh." },
+          { id:"r13_2", q:"2. According to the passage, ____ is the place where world-famous bands perform.", opts:["A. The O2","B. Tramlines","C. Sheffield","D. British"], ans:"A", tip:"The O2 có ban nhạc nổi tiếng thế giới." },
+          { id:"r13_3", q:"3. How many people can The O2 hold?", opts:["A. 548","B. 20,000","C. 150,000","D. 150"], ans:"B", tip:"space for 20,000 people." },
+          { id:"r13_4", q:"4. How long does the Tramlines festival last?", opts:["A. 1 week","B. 2 days","C. 2 months","D. 1 year"], ans:"B", tip:"two-day festival." },
+          { id:"r13_5", q:"5. How many performances were there at the Tramlines festival last year?", opts:["A. 500","B. 90","C. 900","D. 50"], ans:"C", tip:"nine hundred performances = 900." }
+        ]}
+      ],
+      writing: [
+        { group: "Exercise 15. Rearrange the words (1–20)", type: "rearrange", items: [
+          { id:"w15_1", q:"1. love / I / building / dollhouses /.", words:["love","I","building","dollhouses."], ans:"I love building dollhouses." },
+          { id:"w15_2", q:"2. hobby / My / is / gardening / father's /.", words:["hobby","My","is","gardening","father's."], ans:"My father's hobby is gardening." },
+          { id:"w15_3", q:"3. should / You / more / fruit / eat / and / vegetables /.", words:["should","You","more","fruit","eat","and","vegetables."], ans:"You should eat more fruit and vegetables." },
+          { id:"w15_4", q:"4. went / We / to / the / orphanage / last / weekend /.", words:["went","We","to","the","orphanage","last","weekend."], ans:"We went to the orphanage last weekend." },
+          { id:"w15_5", q:"5. did / What / you / do / at / the / community centre /?", words:["did","What","you","do","at","the","community centre?"], ans:"What did you do at the community centre?" },
+          { id:"w15_6", q:"6. The / is / as / film / interesting / as / the / book /.", words:["The","is","as","film","interesting","as","the","book."], ans:"The film is as interesting as the book." },
+          { id:"w15_7", q:"7. prefer / I / to / music / pop / rock /.", words:["prefer","I","to","music","pop","rock."], ans:"I prefer pop music to rock." },
+          { id:"w15_8", q:"8. much / How / is / a / kilo / of / beef /?", words:["much","How","is","a","kilo","of","beef?"], ans:"How much is a kilo of beef?" },
+          { id:"w15_9", q:"9. is / library / The / on / the / ground floor /.", words:["is","library","The","on","the","ground floor."], ans:"The library is on the ground floor." },
+          { id:"w15_10", q:"10. start / Our / at / 7 a.m. / lessons /.", words:["start","Our","at","7 a.m.","lessons."], ans:"Our lessons start at 7 a.m." },
+          { id:"w15_11", q:"11. She / doesn't / horse riding / enjoy /.", words:["She","doesn't","horse riding","enjoy."], ans:"She doesn't enjoy horse riding." },
+          { id:"w15_12", q:"12. drink / should / You / water / more /.", words:["drink","should","You","water","more."], ans:"You should drink more water." },
+          { id:"w15_13", q:"13. planted / They / trees / many / in / park / the /.", words:["planted","They","trees","many","in","park","the."], ans:"They planted many trees in the park." },
+          { id:"w15_14", q:"14. different / from / is / Her / mine / taste in music /.", words:["different","from","is","Her","mine","taste in music."], ans:"Her taste in music is different from mine." },
+          { id:"w15_15", q:"15. do / need / How / eggs / many / we /?", words:["do","need","How","eggs","many","we?"], ans:"How many eggs do we need?" },
+          { id:"w15_16", q:"16. is / in / school / My / the / city centre /.", words:["is","in","school","My","the","city centre."], ans:"My school is in the city centre." },
+          { id:"w15_17", q:"17. I / because / like / it's / painting / relaxing /.", words:["I","because","like","it's","painting","relaxing."], ans:"I like painting because it's relaxing." },
+          { id:"w15_18", q:"18. eat / shouldn't / You / junk food / too much /.", words:["eat","shouldn't","You","junk food","too much."], ans:"You shouldn't eat too much junk food." },
+          { id:"w15_19", q:"19. were / Where / you / yesterday /?", words:["were","Where","you","yesterday?"], ans:"Where were you yesterday?" },
+          { id:"w15_20", q:"20. some / Would / like / you / tea /?", words:["some","Would","like","you","tea?"], ans:"Would you like some tea?" }
+        ]},
+        { group: "Exercise 16. Rewrite the sentences (1–20)", type: "text", items: [
+          { id:"w16_1", q:"1. I like collecting coins very much. → I love ____", ans:["collecting coins very much","collecting coins very much."], tip:"love + V-ing." },
+          { id:"w16_2", q:"2. My hobby is reading books. → I enjoy ____", ans:["reading books","reading books."], tip:"enjoy + V-ing." },
+          { id:"w16_3", q:"3. It's a good idea to eat less sugar. → You should ____", ans:["eat less sugar","eat less sugar."], tip:"should + V." },
+          { id:"w16_4", q:"4. Don't stay up late. → You shouldn't ____", ans:["stay up late","stay up late."], tip:"shouldn't + V." },
+          { id:"w16_5", q:"5. They help old people in the village. (past simple) → They ____", ans:["helped old people in the village","helped old people in the village."], tip:"Quá khứ đơn: helped." },
+          { id:"w16_6", q:"6. She went to the art gallery yesterday. (negative) → She ____", ans:["didn't go to the art gallery yesterday","did not go to the art gallery yesterday"], tip:"didn't + V nguyên mẫu." },
+          { id:"w16_7", q:"7. They visited the museum last Sunday. (question) → Did ____", ans:["they visit the museum last sunday","they visit the museum last sunday?"], tip:"Did + S + V." },
+          { id:"w15_8", q:"8. My house and your house are the same. → My house is ____", ans:["the same as your house","the same as yours"], tip:"the same as." },
+          { id:"w16_9", q:"9. Pop music is more exciting than folk music. → Folk music isn't ____", ans:["as exciting as pop music","so exciting as pop music"], tip:"not as + adj + as." },
+          { id:"w16_10", q:"10. I like tea more than coffee. → I prefer ____", ans:["tea to coffee","tea to coffee."], tip:"prefer A to B." },
+          { id:"w16_11", q:"11. What is the price of this book? → How much ____", ans:["is this book","is this book?"], tip:"How much is + N?" },
+          { id:"w16_12", q:"12. There are four eggs in the basket. (question) → How many ____", ans:["eggs are there in the basket","eggs are there in the basket?"], tip:"How many + N số nhiều + are there?" },
+          { id:"w16_13", q:"13. My school has a large library. → There ____", ans:["is a large library in my school","is a large library in my school."], tip:"There is + N số ít." },
+          { id:"w16_14", q:"14. The concert starts at 8 p.m. (question) → What time ____", ans:["does the concert start","does the concert start?"], tip:"What time + does + S + V?" },
+          { id:"w16_15", q:"15. My sister and I have different hobbies. → My hobby is ____", ans:["different from my sister's","different from my sister's."], tip:"different from." },
+          { id:"w16_16", q:"16. I find horse riding interesting. → I think ____", ans:["horse riding is interesting","horse riding is interesting."], tip:"find + O + adj = think + S + be + adj." },
+          { id:"w16_17", q:"17. We need a lot of milk. (question) → How much ____", ans:["milk do we need","milk do we need?"], tip:"How much + N không đếm được." },
+          { id:"w16_18", q:"18. Mai plays the piano very well. She is like a pianist. → Mai plays the piano ____", ans:["like a pianist","like a pianist."], tip:"like + danh từ." },
+          { id:"w16_19", q:"19. Lan was born in 2013. (question) → When ____", ans:["was lan born","was lan born?"], tip:"When + was/were + S + born?" },
+          { id:"w16_20", q:"20. They often donate books to poor children. (yesterday) → Yesterday, they ____", ans:["donated books to poor children","donated books to poor children."], tip:"Quá khứ đơn: donated." }
+        ]}
+      ]
+    };
+    if (DATA.writing[1]) {
+      const idx = DATA.writing[1].items.findIndex(x => x.id === "w15_8");
+      if (idx !== -1) DATA.writing[1].items[idx].id = "w16_8";
+    }
+
+    const STORAGE_KEY = "av7_hk1_2026_state_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      answers: {},
+      scores: {},
+      wrongOnly: {}
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateGlobalScore();
+    }
+
+    function updateGlobalScore() {
+      const keys = ["phonetics","vocab","reading","writing"];
+      const vals = keys.map(k => state.scores[k]).filter(v => typeof v === "number");
+      const el = document.getElementById("globalScore");
+      if (!vals.length) { el.textContent = "Điểm tổng: -- / 10"; return; }
+      const avg = (vals.reduce((a,b)=>a+b,0) / vals.length).toFixed(1);
+      el.textContent = `Điểm tổng: ${avg} / 10`;
+    }
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+        document.getElementById("tab-" + tab).classList.remove("hidden");
+      });
+    });
+
+    // Communication
+    const commEl = document.getElementById("commList");
+    COMM_DATA.forEach(c => {
+      const d = document.createElement("div");
+      d.className = "comm-box";
+      d.innerHTML = `<strong>${c.t}</strong><div>${c.ex}</div>`;
+      commEl.appendChild(d);
+    });
+
+    // Flashcards
+    let fcIndex = 0, showVi = true;
+    function renderFlashcard() {
+      const item = FLASHCARDS[fcIndex];
+      document.getElementById("fcCounter").textContent = `${fcIndex + 1} / ${FLASHCARDS.length}`;
+      document.getElementById("fcWord").textContent = item.word;
+      document.getElementById("fcIpa").textContent = item.ipa;
+      const viEl = document.getElementById("fcVi");
+      viEl.textContent = item.vi;
+      viEl.classList.toggle("hidden", !showVi);
+      document.getElementById("fcEx").textContent = item.ex ? "VD: " + item.ex : "";
+    }
+    document.getElementById("fcPrev").onclick = () => { fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length; renderFlashcard(); };
+    document.getElementById("fcNext").onclick = () => { fcIndex = (fcIndex + 1) % FLASHCARDS.length; renderFlashcard(); };
+    document.getElementById("fcToggleVi").onclick = () => { showVi = !showVi; renderFlashcard(); };
+    document.getElementById("flashcardBox").onclick = () => { showVi = !showVi; renderFlashcard(); };
+    document.getElementById("fcSpeakBtn").onclick = () => {
+      if (!("speechSynthesis" in window)) return;
+      const u = new SpeechSynthesisUtterance(FLASHCARDS[fcIndex].word);
+      u.lang = document.getElementById("fcVoiceLang").value;
+      u.rate = parseFloat(document.getElementById("fcSpeed").value);
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    };
+    renderFlashcard();
+
+    const PHONETIC_UNDERLINES = {'p1_1': {'collect': 'o', 'tomorrow': 'o', 'sugar': 'u', 'hobby': 'o'}, 'p1_2': {'bird': 'ir', 'hurt': 'ur', 'work': 'or', 'horse': 'or'}, 'p1_3': {'helped': 'ed', 'watched': 'ed', 'cleaned': 'ed', 'cooked': 'ed'}, 'p1_4': {'wanted': 'ed', 'needed': 'ed', 'decided': 'ed', 'played': 'ed'}, 'p1_5': {'visited': 'ed', 'donated': 'ed', 'planted': 'ed', 'joined': 'ed'}, 'p1_6': {'fast': 'f', 'of': 'f', 'food': 'f', 'fruit': 'f'}, 'p1_7': {'vegetable': 'v', 'visit': 'v', 'volunteer': 'v', 'fruit': 'f'}, 'p1_8': {'usually': 's', 'pleasure': 's', 'television': 's', 'sugar': 's'}, 'p1_9': {'shop': 'sh', 'machine': 'ch', 'television': 's', 'sure': 's'}, 'p1_10': {'pot': 'o', 'box': 'o', 'lot': 'o', 'for': 'or'}, 'p1_11': {'tall': 'a', 'water': 'a', 'walk': 'a', 'hat': 'a'}, 'p1_12': {'cheese': 'ch', 'chair': 'ch', 'chef': 'ch', 'lunch': 'ch'}, 'p1_13': {'jam': 'j', 'garden': 'g', 'gym': 'g', 'generous': 'g'}, 'p1_14': {'song': 'o', 'dog': 'o', 'shop': 'o', 'cold': 'o'}, 'p1_15': {'beach': 'ea', 'healthy': 'ea', 'bread': 'ea', 'head': 'ea'}, 'p1_16': {'cake': 'a', 'table': 'a', 'pan': 'a', 'taste': 'a'}, 'p1_17': {'think': 'th', 'they': 'th', 'three': 'th', 'health': 'th'}, 'p1_18': {'sun': 'u', 'fun': 'u', 'butter': 'u', 'put': 'u'}, 'p1_19': {'country': 'ou', 'enough': 'ou', 'touch': 'ou', 'house': 'ou'}, 'p1_20': {'dance': 'c', 'peace': 'c', 'music': 's', 'ice': 'c'}};
+    function highlightWord(word, part) {
+      if (!part) return word;
+      const lower = word.toLowerCase();
+      const pLower = part.toLowerCase();
+      if (part === "ed" && lower.endsWith("ed")) {
+        const i = word.length - 2;
+        return word.slice(0, i) + `<span class="ph-u">${word.slice(i)}</span>`;
+      }
+      const idx = lower.indexOf(pLower);
+      if (idx === -1) return word;
+      return word.slice(0, idx) + `<span class="ph-u">${word.slice(idx, idx + part.length)}</span>` + word.slice(idx + part.length);
+    }
+    function formatPhoneticText(text, itemId) {
+      const map = PHONETIC_UNDERLINES[itemId];
+      if (!map) return text;
+      return text.replace(/\b([A-Za-z]+)\b/g, (m, w) => {
+        const key = w.toLowerCase();
+        return map[key] ? highlightWord(w, map[key]) : w;
+      });
+    }
+
+    function normalizeStr(s) {
+      return (s || "").trim().toLowerCase().replace(/[.?!]+$/g,"").replace(/\s+/g," ");
+    }
+
+    function renderSection(sectionKey) {
+      const mount = document.getElementById("mount-" + sectionKey);
+      mount.innerHTML = "";
+      const groups = DATA[sectionKey];
+      const wrongFilter = state.wrongOnly[sectionKey];
+
+      groups.forEach(g => {
+        const h = document.createElement("h3");
+        h.textContent = g.group;
+        mount.appendChild(h);
+
+        if (g.passage) {
+          const p = document.createElement("div");
+          p.className = "passage";
+          p.textContent = g.passage;
+          mount.appendChild(p);
+        }
+
+        g.items.forEach(item => {
+          if (Array.isArray(wrongFilter) && !wrongFilter.includes(item.id)) return;
+          const card = document.createElement("div");
+          card.className = "q-item";
+          card.id = "card-" + item.id;
+
+          const title = document.createElement("div");
+          title.className = "q-title";
+          title.innerHTML = formatPhoneticText(item.q, item.id);
+          card.appendChild(title);
+
+          const saved = state.answers[item.id] || "";
+
+          if (item.opts) {
+            const optsDiv = document.createElement("div");
+            optsDiv.className = "opts";
+            item.opts.forEach(opt => {
+              const code = opt.trim()[0];
+              const b = document.createElement("button");
+              b.type = "button";
+              b.className = "opt-btn" + (saved === code ? " selected" : "");
+              b.innerHTML = formatPhoneticText(opt, item.id);
+              b.onclick = () => {
+                state.answers[item.id] = code;
+                saveState();
+                optsDiv.querySelectorAll(".opt-btn").forEach(x => x.classList.remove("selected"));
+                b.classList.add("selected");
+              };
+              optsDiv.appendChild(b);
+            });
+            card.appendChild(optsDiv);
+          } else if (g.type === "rearrange") {
+            const inp = document.createElement("input");
+            inp.className = "text-ans";
+            inp.value = saved;
+            inp.placeholder = "Ghép từ hoặc gõ câu hoàn chỉnh...";
+            inp.oninput = () => { state.answers[item.id] = inp.value; saveState(); };
+
+            const bank = document.createElement("div");
+            bank.className = "word-bank";
+            item.words.forEach(w => {
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "chip";
+              chip.textContent = w;
+              chip.onclick = () => {
+                inp.value = (inp.value ? inp.value + " " : "") + w;
+                state.answers[item.id] = inp.value;
+                saveState();
+              };
+              bank.appendChild(chip);
+            });
+            card.appendChild(bank);
+            card.appendChild(inp);
+          } else {
+            const inp = document.createElement("input");
+            inp.className = "text-ans";
+            inp.value = saved;
+            inp.placeholder = "Nhập đáp án...";
+            inp.oninput = () => { state.answers[item.id] = inp.value; saveState(); };
+            card.appendChild(inp);
+          }
+
+          mount.appendChild(card);
+        });
+      });
+    }
+
+    function isCorrect(item, val) {
+      if (!val) return false;
+      if (item.opts) return val === item.ans;
+      if (Array.isArray(item.ans)) {
+        const nv = normalizeStr(val);
+        return item.ans.some(a => normalizeStr(a) === nv);
+      }
+      return normalizeStr(val) === normalizeStr(item.ans);
+    }
+
+    function gradeSection(sectionKey) {
+      const groups = DATA[sectionKey];
+      let total = 0, correct = 0, wrongIds = [];
+      groups.forEach(g => g.items.forEach(item => {
+        total++;
+        const card = document.getElementById("card-" + item.id);
+        if (!card) return;
+        const ok = isCorrect(item, state.answers[item.id]);
+        card.classList.remove("correct","wrong");
+        card.classList.add(ok ? "correct" : "wrong");
+        if (ok) correct++; else wrongIds.push(item.id);
+        let fb = card.querySelector(".feedback");
+        if (!fb) { fb = document.createElement("div"); fb.className = "feedback"; card.appendChild(fb); }
+        const ansText = Array.isArray(item.ans) ? item.ans.join(" / ") : item.ans;
+        fb.innerHTML = `${ok ? "✅ Đúng" : "❌ Sai"} — Đáp án: <strong>${ansText}</strong>${item.tip ? " • " + item.tip : ""}`;
+      }));
+      const score10 = +(correct / total * 10).toFixed(2);
+      state.scores[sectionKey] = score10;
+      state.wrongOnly[sectionKey] = null;
+      saveState();
+      document.getElementById("score-" + sectionKey).textContent = `Điểm: ${score10} / 10 (${correct}/${total})`;
+    }
+
+    function retryWrong(sectionKey) {
+      const groups = DATA[sectionKey];
+      const wrongIds = [];
+      groups.forEach(g => g.items.forEach(item => {
+        if (!isCorrect(item, state.answers[item.id])) {
+          wrongIds.push(item.id);
+          delete state.answers[item.id];
+        }
+      }));
+      state.wrongOnly[sectionKey] = wrongIds.length ? wrongIds : null;
+      saveState();
+      renderSection(sectionKey);
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function retakeShuffle(sectionKey) {
+      DATA[sectionKey].forEach(g => {
+        g.items = shuffleArray(g.items);
+        g.items.forEach(item => {
+          delete state.answers[item.id];
+          if (item.opts) item.opts = shuffleArray(item.opts);
+        });
+      });
+      state.wrongOnly[sectionKey] = null;
+      delete state.scores[sectionKey];
+      saveState();
+      document.getElementById("score-" + sectionKey).textContent = "Đã trộn lại đề";
+      renderSection(sectionKey);
+    }
+
+    ["phonetics","vocab","reading","writing"].forEach(k => {
+      renderSection(k);
+      if (typeof state.scores[k] === "number") {
+        document.getElementById("score-" + k).textContent = `Điểm: ${state.scores[k]} / 10`;
+      }
+    });
+    updateGlobalScore();
+  </script>
+</body>
+</html>
